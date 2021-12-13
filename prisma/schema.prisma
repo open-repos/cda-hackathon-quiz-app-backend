@@ -16,6 +16,7 @@ model Player {
     nickname  String   @unique @db.VarChar(30)
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+    score Score?
 }
 model Game {
     id        Int      @id @default(autoincrement())
@@ -27,23 +28,26 @@ model Game {
 }
 model Category {
     id        Int      @id @default(autoincrement())
-    title String
+    name String
     questionId Int
-    question Question[]
+    questions Question[]
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
 model Question {
     id        Int      @id @default(autoincrement())
-    title String
+    content String
     responseId Int
+    categoryId Int
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+
+    category Category @relation(fields: [categoryId], references: [id])
 }
 model Response {
     id        Int      @id @default(autoincrement())
-    title String
-    trueOrFalse Booleen
+    content String
+    trueOrFalse Boolean
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 }
