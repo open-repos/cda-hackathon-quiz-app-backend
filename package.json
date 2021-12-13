@@ -1,0 +1,32 @@
+{
+  "name": "projet-08-hackathon-13-17-dec-gp-ananas-back",
+  "version": "1.0.0",
+  "description": "Projet coté Back",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx nodemon app.ts",
+    "studio": "npx prisma studio",
+    "seed": "npx ts-node prisma/seed.ts",
+    "reset": "prisma migrate reset --force && npm run seed"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/formation-cda1/projet-08-hackathon-13-17-dec-gp-ananas-back.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/formation-cda1/projet-08-hackathon-13-17-dec-gp-ananas-back/issues"
+  },
+  "homepage": "https://gitlab.com/formation-cda1/projet-08-hackathon-13-17-dec-gp-ananas-back#readme",
+  "dependencies": {
+    "@prisma/client": "^3.6.0",
+    "express": "^4.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^16.11.12",
+    "prisma": "^3.6.0",
+    "ts-node": "^10.4.0",
+    "typescript": "^4.5.3"
+  }
+}
