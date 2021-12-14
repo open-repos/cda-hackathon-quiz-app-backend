@@ -6,60 +6,99 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider          = "mysql"
+  url               = env("DATABASE_URL")
   shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
 }
 
 model Player {
-    id        Int      @id @default(autoincrement())
-    nickname  String   @unique @db.VarChar(30)
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id        Int      @id @default(autoincrement())
+  nickname  String   @unique @db.VarChar(30)
+  score     Score?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
 }
+
 model Game {
-    id        Int      @id @default(autoincrement())
-    score Int
-    playerId Int
-    categoryId Int
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id         Int      @id @default(autoincrement())
+  score      Int
+  playerId   Int
+  categoryId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
+
 model Category {
-    id        Int      @id @default(autoincrement())
-    title String
-    questionId Int
-    question Question[]
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id         Int        @id @default(autoincrement())
+  name       String
+  questionId Int
+  questions  Question[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
 }
+
 model Question {
-    id        Int      @id @default(autoincrement())
-    title String
-    responseId Int
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id           Int          @id @default(autoincrement())
+  content      String
+  responseId   Int
+  historicalId Int
+  categoryId   Int
+  category     Category     @relation(fields: [categoryId], references: [id])
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  Historical   Historical[]
 }
+
 model Response {
-    id        Int      @id @default(autoincrement())
-    title String
-    trueOrFalse Booleen
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id           Int          @id @default(autoincrement())
+  content      String
+  trueOrFalse  Boolean
+  historicalId Int
+  Historical   Historical[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  
 }
+
 model Score {
-    id        Int      @id @default(autoincrement())
-    totalScore Int
-    avgScore Int
-    backScore Int
-    frontScore Int
-    devOpsScore Int
-    backCount Int
-    frontCount Int
-    devOpsCount Int
-    totalCount Int
-    playerId Int
-    player   Player    @relation(fields: [playerId], references: [id])
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  id          Int      @id @default(autoincrement())
+  totalScore  Int
+  avgScore    Int
+  backScore   Int
+  frontScore  Int
+  devOpsScore Int
+  backCount   Int
+  frontCount  Int
+  devOpsCount Int
+  totalCount  Int
+  playerId    Int      @unique
+  player      Player   @relation(fields: [playerId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Historical {
+  id           Int      @id @default(autoincrement())
+  score        Int
+  gameModeId   Int
+  gameMode     GameMode @relation(fields: [gameModeId], references: [id])
+  responseTime Int
+  questionId   Int
+  question     Question @relation(fields: [questionId], references: [id])
+  responseId   Int
+  response     Response @relation(fields: [responseId], references: [id])
+  rightAnswer  Boolean
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model GameMode {
+  id           Int          @id @default(autoincrement())
+  mode         String
+  historicalId Int 
+  Historical   Historical[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+ 
 }
