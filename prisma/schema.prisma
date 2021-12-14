@@ -14,9 +14,11 @@ datasource db {
 model Player {
   id        Int      @id @default(autoincrement())
   nickname  String   @unique @db.VarChar(30)
-  score     Score?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  score     Score?
+  games Game[]
 }
 
 model Game {
@@ -26,6 +28,9 @@ model Game {
   categoryId Int
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+
+  player     Player     @relation(fields: [playerId], references: [id])
+  histories History[]
 }
 
 model Category {
@@ -45,7 +50,7 @@ model Question {
   updatedAt    DateTime     @updatedAt
 
   responses Response[]
-  Historical   Historical[]
+  Historical   History[]
 
   category     Category     @relation(fields: [categoryId], references: [id])
 }
@@ -58,7 +63,7 @@ model Response {
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
-  Historical   Historical[]
+  Historical   History[]
   question   Question                    @relation(fields: [questionId], references: [id])
   
 }
@@ -81,9 +86,11 @@ model Score {
   player      Player   @relation(fields: [playerId], references: [id])
 }
 
-model Historical {
+model History {
   id           Int      @id @default(autoincrement())
   score        Int
+  position     Int
+  gameId Int
   gameModeId   Int
   responseTime Int
   questionId   Int
@@ -91,6 +98,8 @@ model Historical {
   rightAnswer  Boolean
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  game     Game @relation(fields: [gameId], references: [id])
 
   gameMode     GameMode @relation(fields: [gameModeId], references: [id])
   response     Response @relation(fields: [responseId], references: [id])
@@ -100,9 +109,8 @@ model Historical {
 model GameMode {
   id           Int          @id @default(autoincrement())
   mode         String
-  historicalId Int 
-  Historical   Historical[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
  
+  History   History[]
 }
