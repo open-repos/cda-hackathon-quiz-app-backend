@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
@@ -102,3 +103,74 @@ model GameMode {
   updatedAt    DateTime     @updatedAt
  
 }
+=======
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+model Player {
+    id        Int      @id @default(autoincrement())
+    nickname  String   @unique @db.VarChar(30)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    score Score?
+}
+model Game {
+    id        Int      @id @default(autoincrement())
+    score Int
+    playerId Int
+    categoryId Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+model Category {
+    id        Int      @id @default(autoincrement())
+    name String
+    questionId Int
+    questions Question[]
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+model Question {
+    id        Int      @id @default(autoincrement())
+    content String
+    responseId Int
+    categoryId Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    category Category @relation(fields: [categoryId], references: [id])
+}
+model Response {
+    id        Int      @id @default(autoincrement())
+    content String
+    trueOrFalse Boolean
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+model Score {
+    id        Int      @id @default(autoincrement())
+    totalScore Int
+    avgScore Int
+    backScore Int
+    frontScore Int
+    devOpsScore Int
+    backCount Int
+    frontCount Int
+    devOpsCount Int
+    totalCount Int
+    playerId Int
+    player   Player    @relation(fields: [playerId], references: [id])
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+>>>>>>> 3be547f2e4b1b2e9cdfafee991b57d35c87bc4d2
