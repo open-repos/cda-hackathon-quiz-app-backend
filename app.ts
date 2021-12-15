@@ -32,7 +32,7 @@ require('dotenv').config()
 app.use(bodyParser.urlencoded({ extended: true }))
 app.use(bodyParser.json())
 app.use(cors({
-  origin:"http://localhost:3000"
+  origin: ["http://localhost:3000", "https://www.quizz-game.andriacapai.com"]
 }))
 
 // Logs des requêtes en mode développement
