@@ -3,16 +3,13 @@ import { Request, Response, NextFunction } from "express"
 const express = require('express')
 const router = express.Router();
 const createError = require('http-errors')
-const QuestionController = require('../useCases/getRandomQuestions/questionController')
+const GetQuestionController = require('../useCases/getQuestions/getQuestions.controller')
 
 // router.get('/', (req: Request, res: Response) => {
 //   res.send('Hello world !')
 // })
 
-router.get('/questions/:category', QuestionController.getRandomQuestions)
-// router.get('/questions/:category', (req: Request, res: Response) => {
-
-// })
+router.get('/questions/:category', GetQuestionController.getQuestions)
 
 // gestion des erreurs et routes inexistantes
 router.use(async (req: Request, res: Response, next: NextFunction) => {
