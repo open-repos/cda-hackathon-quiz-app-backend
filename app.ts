@@ -36,7 +36,7 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-app.use('/', router)
+app.use('/api', router)
 
 const server = app.listen(port, () =>
   console.log(`
