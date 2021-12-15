@@ -1,4 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client'
+import cors from 'cors';
 
 const prisma = new PrismaClient({
   log: [
@@ -30,6 +31,9 @@ require('dotenv').config()
 
 app.use(bodyParser.urlencoded({ extended: true }))
 app.use(bodyParser.json())
+app.use(cors({
+  origin:"http://localhost:3000"
+}))
 
 // Logs des requêtes en mode développement
 if (process.env.NODE_ENV === 'development') {
