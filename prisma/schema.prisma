@@ -29,6 +29,7 @@ model Game {
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
+  category     Category     @relation(fields: [categoryId], references: [id])
   player     Player     @relation(fields: [playerId], references: [id])
   histories History[]
 }
@@ -39,6 +40,7 @@ model Category {
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
 
+  games Game[]
   questions  Question[]
 }
 
@@ -96,6 +98,7 @@ model History {
   questionId   Int
   responseId   Int
   rightAnswer  Boolean
+  goodAnswerWas String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

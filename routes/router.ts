@@ -4,12 +4,11 @@ const express = require('express')
 const router = express.Router();
 const createError = require('http-errors')
 const GetQuestionController = require('../useCases/getQuestions/getQuestions.controller')
-
-// router.get('/', (req: Request, res: Response) => {
-//   res.send('Hello world !')
-// })
+const GetHistoryController = require('../useCases/getHistory/getHistory.controller')
 
 router.get('/questions/:category', GetQuestionController.getQuestions)
+
+router.get('/history/:player', GetHistoryController.getHistory)
 
 // gestion des erreurs et routes inexistantes
 router.use(async (req: Request, res: Response, next: NextFunction) => {
