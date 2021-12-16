@@ -12,7 +12,7 @@ async function main() {
   console.log('Seeding categories...')
   for (const c of categories) await prisma.category.create({ data: c })
 
-  console.log('Seeding players...')
+  console.log('Seeding game modes...')
   for (const gm of gameModes) await prisma.gameMode.create({ data: gm })
 
   console.log('Seeding players...')

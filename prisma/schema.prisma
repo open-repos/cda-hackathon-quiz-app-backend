@@ -73,7 +73,6 @@ model Response {
 model Score {
   id          Int      @id @default(autoincrement())
   totalScore  Int
-  avgScore    Int
   backScore   Int
   frontScore  Int
   devOpsScore Int

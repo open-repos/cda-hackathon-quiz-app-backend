@@ -206,7 +206,6 @@ export const players: Prisma.PlayerCreateInput[] = [
       score: {
         create: {
           totalScore: 240,
-          avgScore: 120,
           backScore: 0,
           frontScore: 160,
           devOpsScore: 80,
@@ -422,7 +421,6 @@ export const players: Prisma.PlayerCreateInput[] = [
       score: {
         create: {
           totalScore: 250,
-          avgScore: 125,
           backScore: 170,
           frontScore: 0,
           devOpsScore: 80,
@@ -638,7 +636,6 @@ export const players: Prisma.PlayerCreateInput[] = [
       score: {
         create: {
           totalScore: 290,
-          avgScore: 145,
           backScore: 0,
           frontScore: 290,
           devOpsScore: 0,
@@ -756,7 +753,6 @@ export const players: Prisma.PlayerCreateInput[] = [
       score: {
         create: {
           totalScore: 80,
-          avgScore: 80,
           backScore: 0,
           frontScore: 0,
           devOpsScore: 80,

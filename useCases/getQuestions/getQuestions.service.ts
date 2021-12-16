@@ -1,5 +1,4 @@
 import { PrismaClient } from "@prisma/client"
-// const { PrismaClient } = require('@prisma/client')
 
 const createError = require('http-errors')
 const utils = require('./../../utils/utils')

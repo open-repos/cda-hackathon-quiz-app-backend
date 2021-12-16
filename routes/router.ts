@@ -6,12 +6,15 @@ const createError = require('http-errors')
 const GetQuestionController = require('../useCases/getQuestions/getQuestions.controller')
 const GetHistoryController = require('../useCases/getHistory/getHistory.controller')
 const GetRankingsController = require('../useCases/getRankings/getRankings.controller')
+const UpdateDataController = require('../useCases/updateData/updateData.controller')
 
 router.get('/questions/:category', GetQuestionController.getQuestions)
 
 router.get('/history/:player', GetHistoryController.getHistory)
 
 router.get('/rankings/:category/:avg', GetRankingsController.getRankings)
+
+router.post('/update', UpdateDataController.updateData)
 
 // gestion des erreurs et routes inexistantes
 router.use(async (req: Request, res: Response, next: NextFunction) => {
