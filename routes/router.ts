@@ -5,10 +5,13 @@ const router = express.Router();
 const createError = require('http-errors')
 const GetQuestionController = require('../useCases/getQuestions/getQuestions.controller')
 const GetHistoryController = require('../useCases/getHistory/getHistory.controller')
+const GetRankingsController = require('../useCases/getRankings/getRankings.controller')
 
 router.get('/questions/:category', GetQuestionController.getQuestions)
 
 router.get('/history/:player', GetHistoryController.getHistory)
+
+router.get('/rankings/:category/:avg', GetRankingsController.getRankings)
 
 // gestion des erreurs et routes inexistantes
 router.use(async (req: Request, res: Response, next: NextFunction) => {

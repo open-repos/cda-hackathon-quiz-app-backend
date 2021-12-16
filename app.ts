@@ -22,7 +22,7 @@ prisma.$on('query', (e) => {
 
 const express = require('express')
 const app = express()
-const port = process.env.PORT || 3000
+const port = process.env.PORT || 4200
 const bodyParser = require('body-parser')
 const morgan = require('morgan')
 const router = require('./routes/router')
@@ -32,7 +32,7 @@ require('dotenv').config()
 app.use(bodyParser.urlencoded({ extended: true }))
 app.use(bodyParser.json())
 app.use(cors({
-  origin: ["http://localhost:3000", "https://www.quizz-game.andriacapai.com"]
+  origin: ["http://localhost:3000", "https://quizz-game.andriacapai.com"]
 }))
 
 // Logs des requêtes en mode développement
@@ -40,7 +40,7 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-app.use('/api', router)
+app.use(process.env.APP_BASE_URL, router)
 
 const server = app.listen(port, () =>
   console.log(`
